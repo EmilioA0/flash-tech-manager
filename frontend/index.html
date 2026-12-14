@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flash Tech</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+   
+<main class="dashboard" id="dashboard" >
+
+    <header class="topbar">
+        <h2>FLASH TECH</h2>
+<section class="gestion-datos">
+    <h3>Gestión de datos</h3>
+
+    <div class="botones-gestion">
+        <button id="btn-respaldo" type="button">
+            Respaldo
+        </button>
+
+        <button id="btn-exportar-equipos" type="button">
+            Equipos Excel
+        </button>
+
+        <button id="btn-exportar-ventas" type="button">
+            Ventas Excel
+        </button>
+    </div>
+</section>
+        <span>Bienvenido, Técnico</span>
+    </header>
+
+    <div class="dashboard-layout">
+
+        <aside class="sidebar" id="sidebar">
+
+            <button id="toggle-sidebar" class="toggle-button">
+                ☰
+            </button>
+
+            <nav>
+                <a href="#" class="menu-item active" id="menu-inicio">
+                    <span class="menu-icon">⌂</span>
+                    <span class="menu-text">Panel principal</span>
+                </a>
+
+                <a href="#" class="menu-item" id="menu-pendientes">
+                    <span class="menu-icon">▣</span>
+                    <span class="menu-text">Equipos pendientes</span>
+                </a>
+
+                <a href="#" class="menu-item" id="menu-ventas">
+                    <span class="menu-icon">$</span>
+                    <span class="menu-text">Ventas</span>
+                </a>
+
+                <a href="#" class="menu-item" id="menu-terminados">
+                    <span class="menu-icon">✓</span>
+                    <span class="menu-text">Terminados</span>
+                </a>
+
+                <a href="#" class="menu-item" id="menu-historial">
+                    <span class="menu-icon">◷</span>
+                    <span class="menu-text">Historial</span>
+                </a>
+
+                <a href="#" class="menu-item" id="menu-garantias">
+                    <span class="menu-icon">🛡</span>
+                    <span class="menu-text">Garantías</span>
+                </a>
+
+            </nav>
+        </aside>
+
+       
+<section class="dashboard-content">
+ 
+<div id="vista-inicio">
+    <h1>Panel principal</h1>
+    <p>Resumen de tu actividad.</p>
+
+    <div class="dashboard-cards">
+
+        <article class="dashboard-card">
+            <h3>Equipos pendientes</h3>
+            <p id="contador-pendientes">0</p>
+        </article>
+
+        <article class="dashboard-card">
+            <h3>Equipos terminados</h3>
+            <p id="contador-terminados">0</p>
+        </article>
+
+        <article class="dashboard-card">
+            <h3>Ventas del día</h3>
+            <p id="contador-ventas">$0.00</p>
+        </article>
+
+    </div>
+
+    <!-- Equipos registrados -->
+    <div id="seccion-equipos">
+        <h2>Equipos registrados</h2>
+
+        <div id="lista-equipos">
+            <p>Cargando equipos...</p>
+        </div>
+    </div>
+
+<div id="seccion-recepcion">
+
+    <div class="encabezado-recepcion">
+        <h2>Recepción de equipos</h2>
+        <p>Registrar un nuevo equipo para servicio técnico.</p>
+    </div>
+
+    <form id="form-recepcion" class="formulario-recepcion">
+
+        <div class="rejilla-recepcion">
+
+            <div class="campo-recepcion">
+                <label>Nombre del cliente</label>
+                <input type="text" name="cliente" placeholder="Nombre completo" required>
+            </div>
+
+            <div class="campo-recepcion">
+                <label>Teléfono</label>
+                <input type="tel" name="telefono" placeholder="Número de contacto" required>
+            </div>
+
+            <div class="campo-recepcion">
+                <label>Marca</label>
+                <input type="text" name="marca" placeholder="Ej. Samsung" required>
+            </div>
+
+            <div class="campo-recepcion">
+                <label>Modelo</label>
+                <input type="text" name="modelo" placeholder="Ej. Galaxy A54" required>
+            </div>
+
+            <div class="campo-recepcion campo-completo">
+                <label>Problema reportado</label>
+                <textarea name="problema" placeholder="Describe la falla que reporta el cliente..." required></textarea>
+            </div>
+
+            <div class="campo-recepcion campo-completo">
+                <label>Condición física del equipo</label>
+                <textarea name="condicion" placeholder="Describe golpes, rayones, pantalla, etc." required></textarea>
+            </div>
+
+            <div class="campo-recepcion campo-completo">
+                <label>Tipo de bloqueo</label>
+                <select name="tipo-bloqueo">
+                    <option value="ninguno">Ninguno</option>
+                    <option value="pin">PIN</option>
+                    <option value="patron">Patrón</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+
+            <div class="campo-recepcion campo-completo">
+                <label>Condiciones de recepción</label>
+                <textarea name="condiciones" placeholder="Observaciones y condiciones acordadas..." required></textarea>
+            </div>
+
+        </div>
+
+        <div class="aceptacion-recepcion">
+            <label>
+                <input type="checkbox" required>
+                Acepto las condiciones de recepción.
+            </label>
+        </div>
+
+        <button type="submit" class="boton-registrar">
+            Registrar equipo
+        </button>
+
+    </form>
+</div>
+<!-- Gráfica semanal de ganancias -->
+<div class="tarjeta-grafica">
+    <h2>Ganancias de los últimos 7 días</h2>
+
+    <div id="total-ganancia-semanal">
+        $0.00
+    </div>
+
+    <div id="grafica-ganancias">
+        <p>Cargando gráfica...</p>
+    </div>
+</div>
+
+
+</div>
+
+<!-- Equipos pendientes -->
+<div id="seccion-pendientes" hidden>
+    <h2>Equipos pendientes</h2>
+    <div id="lista-pendientes"></div>
+</div>
+
+<!-- Equipos terminados -->
+<div id="seccion-terminados" hidden>
+    <h2>Equipos terminados</h2>
+    <div id="lista-terminados"></div>
+</div>
+
+
+<!-- Historial de equipos -->
+<div id="seccion-historial" hidden>
+    <h2>Historial de equipos</h2>
+
+    <div class="buscador-equipos">
+        <input
+            type="text"
+            id="buscar-folio"
+            placeholder="Buscar por folio, cliente o equipo..."
+        >
+    </div>
+
+    <div id="lista-historial"></div>
+</div>
+
+
+
+<div id="seccion-ventas" hidden>
+    <h2>Ventas</h2>
+    <p>Registro de cobros por equipos reparados.</p>
+
+    <div class="resumen-ventas">
+        <div>
+            <h3>Ingresos de hoy</h3>
+            <p id="total-ingresos">$0.00</p>
+        </div>
+
+        <div>
+            <h3>Ganancia de hoy</h3>
+            <p id="total-ganancia">$0.00</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <h3>Equipos disponibles para venta</h3>
+    <div id="lista-equipos-venta">
+        <p>Cargando equipos...</p>
+    </div>
+
+    <hr>
+
+    <h3>Historial de ventas</h3>
+    <div id="lista-ventas">
+        <p>Cargando ventas...</p>
+    </div>
+
+<div id="formulario-registro-venta" hidden>
+    <hr>
+
+    <h3>Registrar venta del equipo</h3>
+
+    <p id="equipo-seleccionado"></p>
+
+    <form id="form-registro-venta">
+
+        <label>Precio cobrado al cliente</label>
+        <input
+            type="number"
+            id="precio-venta"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <label>Costo de componentes</label>
+        <input
+            type="number"
+            id="costo-componentes"
+            min="0"
+            step="0.01"
+            required
+        >
+
+        <p>
+            Ganancia:
+            <strong id="ganancia-calculada">$0.00</strong>
+        </p>
+
+        <label>¿Aplica garantía?</label>
+        <select id="aplica-garantia" required>
+            <option value="">Seleccionar</option>
+            <option value="1">Sí, 30 días</option>
+            <option value="0">No aplica garantía</option>
+        </select>
+
+        <button type="submit">Confirmar venta</button>
+        <button type="button" id="cancelar-venta">Cancelar</button>
+
+    </form>
+</div>
+
+</div>
+
+<!-- Sección de garantías -->
+<div id="seccion-garantias" hidden>
+    <h2>Garantías</h2>
+    <p>Seguimiento de garantías activas de equipos entregados.</p>
+
+    <div id="lista-garantias">
+        <p>Cargando garantías...</p>
+    </div>
+</div>
+
+
+
+</div>
+</section>
+</div>
+</main>
+
+
+
+    <script src="app.js"></script>
+</body>
+
+</html>
